@@ -57,6 +57,13 @@
     <mediatype>application/x-zplinux</mediatype>
   </provides>
   <releases>
+    <release version="0.8.4" date="2026-12-03">
+      <description>
+        <ul>
+          <li>Enabling Wrap in a box now gives text a narrower box and room for multiple lines.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.3" date="2026-11-02">
       <description>
         <ul>

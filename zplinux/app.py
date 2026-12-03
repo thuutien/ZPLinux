@@ -1728,7 +1728,13 @@ class Window(Gtk.ApplicationWindow):
 
             def toggled(_attr):
                 self.checkpoint()
-                el.block_width = (el.measured_w or 300) if wrap.on else 0
+                if wrap.on:
+                    available = maxh - el.y if el.rotation % 180 == 90 else maxw - el.x
+                    el.block_width = max(10, min(300, available))
+                    if el.max_lines == 1:
+                        el.max_lines = 5
+                else:
+                    el.block_width = 0
                 self.mark_dirty()
                 GLib.idle_add(self.build_props)
             normal = form.on_change
@@ -1736,7 +1742,8 @@ class Window(Gtk.ApplicationWindow):
             form.switch("Wrap in a box", wrap, "on")
             form.on_change = normal
             if el.block_width:
-                form.length("Box width", p, "block_width", 10, maxw)
+                form.length("Box width", p, "block_width", 10,
+                            maxh if el.rotation % 180 == 90 else maxw)
                 form.spin("Max lines", p, "max_lines", 1, 50)
                 form.toggle_group("Alignment", p, "align", [
                     ("L", "format-justify-left-symbolic", "Left"),
